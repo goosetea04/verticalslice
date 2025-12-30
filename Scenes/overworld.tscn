@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://c76rnu1t2ww0x"]
+
+[ext_resource type="Script" uid="uid://c5rd1jdo1sly1" path="res://Scripts/overworld.gd" id="1_s368d"]
+[ext_resource type="Script" uid="uid://donepbslcf8ys" path="res://Scripts/playerOverworld.gd" id="2_4qj6l"]
+[ext_resource type="PackedScene" uid="uid://cog0331ckky7h" path="res://Scenes/Battle.tscn" id="2_rmeny"]
+[ext_resource type="Texture2D" uid="uid://cwtrpm7adcuoc" path="res://Map/game_background_1.png" id="3_hf0oe"]
+[ext_resource type="Texture2D" uid="uid://bt1ww11urnq0n" path="res://boiii/Run (4).png" id="3_rmeny"]
+[ext_resource type="Texture2D" uid="uid://bntumtm5ahuwt" path="res://santa/Run (5).png" id="4_hf0oe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ngsa"]
+radius = 46.0
+height = 146.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_auytq"]
+radius = 52.0
+height = 174.0
+
+[node name="Overworld" type="Node2D"]
+position = Vector2(85, -3)
+script = ExtResource("1_s368d")
+battle_scene = ExtResource("2_rmeny")
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Map"]
+position = Vector2(4.5, 2.5)
+scale = Vector2(0.5932292, 0.59907407)
+texture = ExtResource("3_hf0oe")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("2_4qj6l")
+
+[node name="Protag" type="Sprite2D" parent="Player"]
+position = Vector2(-212, 200.99997)
+scale = Vector2(0.43322477, 0.48758864)
+texture = ExtResource("3_rmeny")
+
+[node name="InteractArea" type="Area2D" parent="Player"]
+
+[node name="Capsule" type="CollisionShape2D" parent="Player/InteractArea"]
+position = Vector2(-276, 198)
+shape = SubResource("CapsuleShape2D_2ngsa")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy_01" type="Area2D" parent="Enemies" groups=["Enemies"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy_01"]
+position = Vector2(284.99997, -130)
+scale = Vector2(0.47537473, 0.45631826)
+texture = ExtResource("4_hf0oe")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy_01"]
+position = Vector2(316, -128)
+shape = SubResource("CapsuleShape2D_auytq")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="InteractHint" type="Label" parent="UI"]
+visible = false
+anchors_preset = -1
+anchor_right = 0.514
+anchor_bottom = 0.123
+offset_left = 167.0
+offset_top = 19.0
+offset_right = -370.71204
+offset_bottom = -37.704002
+text = "X: Engage"
+
+[node name="Camera2D" type="Camera2D" parent="."]

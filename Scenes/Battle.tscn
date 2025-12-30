@@ -1,0 +1,126 @@
+[gd_scene load_steps=6 format=3 uid="uid://cog0331ckky7h"]
+
+[ext_resource type="Script" uid="uid://b055os7ldanej" path="res://Scripts/Unit.gd" id="1_1samx"]
+[ext_resource type="Texture2D" uid="uid://dom5nmbdfhf4x" path="res://boiii/Idle (3).png" id="1_2h7oj"]
+[ext_resource type="Texture2D" uid="uid://bntumtm5ahuwt" path="res://santa/Run (5).png" id="2_1samx"]
+[ext_resource type="Texture2D" uid="uid://c4ofmhoknfejp" path="res://dino/Idle (8).png" id="3_p46lj"]
+[ext_resource type="Script" uid="uid://dtorsxvu1hllx" path="res://Scripts/battleManager.gd" id="5_p46lj"]
+
+[node name="Battle" type="Node"]
+
+[node name="Arena" type="Node2D" parent="."]
+
+[node name="Protag" type="Node2D" parent="Arena"]
+script = ExtResource("1_1samx")
+is_player = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Arena/Protag"]
+position = Vector2(43, 87)
+texture = ExtResource("1_2h7oj")
+
+[node name="King" type="Node2D" parent="Arena"]
+script = ExtResource("1_1samx")
+max_hp = 150
+hp = 125
+
+[node name="Sprite2D" type="Sprite2D" parent="Arena/King"]
+position = Vector2(601, 8)
+texture = ExtResource("2_1samx")
+flip_h = true
+
+[node name="Enemy" type="Node2D" parent="Arena"]
+script = ExtResource("1_1samx")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arena/Enemy"]
+position = Vector2(173, 4)
+scale = Vector2(1.0338235, 1)
+texture = ExtResource("3_p46lj")
+flip_h = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="CommandUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Bar" type="Panel" parent="UI/CommandUI"]
+layout_mode = 0
+offset_top = 233.0
+offset_right = 756.0
+offset_bottom = 362.0
+
+[node name="Prompt" type="Label" parent="UI/CommandUI/Bar"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 360.0
+offset_bottom = 75.0
+text = "What Will You Do?"
+
+[node name="Commands" type="Label" parent="UI/CommandUI/Bar"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 57.0
+offset_right = 315.0
+offset_bottom = 127.0
+text = "A: Attack S: Agi(5 SP) D: Guard ←/→: Target"
+
+[node name="Target" type="Label" parent="UI/CommandUI/Bar"]
+layout_mode = 0
+offset_left = 428.0
+offset_top = 11.0
+offset_right = 727.0
+offset_bottom = 65.0
+text = "Target: Slime"
+
+[node name="Feedback" type="Label" parent="UI/CommandUI/Bar"]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 53.0
+offset_right = 727.0
+offset_bottom = 110.0
+
+[node name="HoldUpUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="UI/HoldUpUI"]
+layout_mode = 0
+offset_left = -31.0
+offset_top = -264.0
+offset_right = 280.0
+offset_bottom = -176.0
+
+[node name="HoldUpText" type="Label" parent="UI/HoldUpUI/Panel"]
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 54.0
+text = "HOLD UP!
+"
+
+[node name="HoldUpCommands" type="Label" parent="UI/HoldUpUI/Panel"]
+layout_mode = 0
+offset_left = 155.0
+offset_right = 349.0
+offset_bottom = 55.0
+text = "F: All-Out Attack 
+G: Break"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(249, 47)
+
+[node name="BattleManager" type="Node" parent="."]
+script = ExtResource("5_p46lj")
